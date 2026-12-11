@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +22,42 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+body:has(#studio-menu[open]) {
+  overflow: hidden;
+}
+
+.studio-hero-shade {
+  background:
+    linear-gradient(0deg, rgb(16 11 7 / 90%), transparent 76%),
+    linear-gradient(180deg, rgb(16 11 7 / 70%), transparent 25%);
+}
+
+@media (min-width: 64rem) {
+  .studio-hero-shade {
+    background:
+      linear-gradient(90deg, rgb(16 11 7 / 55%), transparent 72%),
+      linear-gradient(0deg, rgb(16 11 7 / 76%), transparent 63%),
+      linear-gradient(180deg, rgb(16 11 7 / 57%), transparent 22%);
+  }
+}
+
+@layer components {
+  .studio-shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-12;
+  }
+
+  .studio-heading {
+    @apply font-serif text-4xl leading-[1.02] tracking-tight sm:text-5xl lg:text-7xl;
+  }
+
+  .studio-label {
+    @apply text-xs font-medium uppercase tracking-[.16em];
+  }
+
+  .studio-link {
+    @apply underline decoration-current/50 underline-offset-4 hover:decoration-current;
+  }
 }

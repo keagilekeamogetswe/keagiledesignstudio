@@ -9,7 +9,6 @@ import {
   ArrowDown,
   ChevronLeft,
   ChevronRight,
-  Menu,
   X,
   Mail,
   CheckCircle2,
@@ -169,6 +168,7 @@ export default function KeagileDesignStudioPage() {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
   const menuAnimation = useRef<gsap.core.Timeline | null>(null);
   const [formState, setFormState] = useState({
     enquiryType: "Private client",
@@ -184,7 +184,13 @@ export default function KeagileDesignStudioPage() {
 
   useGSAP(() => {
     const dialog = menu.current;
-    if (!dialog) return;
+    const topMenuBar =
+      menuToggle.current?.querySelector<HTMLElement>('[data-menu-bar="top"]');
+    const bottomMenuBar =
+      menuToggle.current?.querySelector<HTMLElement>(
+        '[data-menu-bar="bottom"]',
+      );
+    if (!dialog || !topMenuBar || !bottomMenuBar) return;
 
     menuAnimation.current = gsap.timeline({
       paused: true,
@@ -202,6 +208,16 @@ export default function KeagileDesignStudioPage() {
         stagger: 0.075,
         ease: "power1.out",
         immediateRender: true,
+      }, 0.12)
+      .to(topMenuBar, {
+        y: 4,
+        rotation: 45,
+        duration: 0.25,
+      }, 0.12)
+      .to(bottomMenuBar, {
+        y: -4,
+        rotation: -45,
+        duration: 0.25,
       }, 0.12);
 
     return () => { menuAnimation.current = null; };
@@ -282,6 +298,7 @@ export default function KeagileDesignStudioPage() {
               Enquire
             </button>
             <button
+              ref={menuToggle}
               type="button"
               onClick={() => (isNavOpen ? closeMenu() : openMenu())}
               aria-label={isNavOpen ? "Close menu" : "Open menu"}
@@ -289,11 +306,16 @@ export default function KeagileDesignStudioPage() {
               aria-controls="home-navigation"
               className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-neutral-200 hover:border-white hover:text-white transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
             >
-              {isNavOpen ? (
-                <X {...ICON_PROPS.ui} />
-              ) : (
-                <Menu {...ICON_PROPS.ui} />
-              )}
+              <span aria-hidden="true" className="grid h-4 w-5 place-items-center">
+                <span
+                  data-menu-bar="top"
+                  className="relative -top-[3px] col-start-1 row-start-1 h-px w-full bg-current"
+                />
+                <span
+                  data-menu-bar="bottom"
+                  className="relative top-[3px] col-start-1 row-start-1 h-px w-full bg-current"
+                />
+              </span>
             </button>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { usePathname } from "next/navigation";
 import { instagram, youtube } from "./studio-content";
 
 const links = [
@@ -13,7 +14,10 @@ const links = [
 ];
 
 export default function StudioMenu() {
+  const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
+
+  if (pathname === "/" || pathname === "/home") return null;
 
   return (
     <header className="absolute inset-x-0 top-0 z-20 text-[#f6efe2]">

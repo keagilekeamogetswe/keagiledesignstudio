@@ -1,6 +1,9 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -17,6 +20,9 @@ import {
   Ruler,
   Lamp,
 } from "lucide-react";
+import { instagram, youtube } from "./studio-content";
+
+gsap.registerPlugin(useGSAP);
 
 const ICON_PROPS = {
   action: {
@@ -162,6 +168,8 @@ export default function KeagileDesignStudioPage() {
   >(null);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
+  const menuAnimation = useRef<gsap.core.Timeline | null>(null);
   const [formState, setFormState] = useState({
     enquiryType: "Private client",
     name: "",
@@ -173,6 +181,54 @@ export default function KeagileDesignStudioPage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+
+  useGSAP(() => {
+    const dialog = menu.current;
+    if (!dialog) return;
+
+    menuAnimation.current = gsap.timeline({
+      paused: true,
+      onReverseComplete: () => dialog.close(),
+    })
+      .fromTo(dialog, { clipPath: "inset(0% 0% 100% 0%)" }, {
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.48,
+        ease: "power3.inOut",
+      })
+      .fromTo(dialog.querySelectorAll("[data-menu-item]"), { opacity: 0, y: 12 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.36,
+        stagger: 0.075,
+        ease: "power1.out",
+        immediateRender: true,
+      }, 0.12);
+
+    return () => { menuAnimation.current = null; };
+  }, { scope: menu });
+
+  const openMenu = () => {
+    menu.current?.showModal();
+    setIsNavOpen(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      menuAnimation.current?.pause().progress(1);
+    } else {
+      menuAnimation.current?.play();
+    }
+  };
+
+  const closeMenu = () => {
+    setIsNavOpen(false);
+    if (
+      !menuAnimation.current?.progress() ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      menuAnimation.current?.pause().progress(0, true);
+      menu.current?.close();
+    } else {
+      menuAnimation.current.reverse();
+    }
+  };
 
   const nextStep = () => {
     setActiveStepIndex((prev) => (prev + 1) % PROCESS_STEPS.length);
@@ -210,12 +266,12 @@ export default function KeagileDesignStudioPage() {
       {/* Navigation */}
       <header className="sticky top-0 z-40 bg-[#111111]/90 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-          <a
-            href="#"
+          <Link
+            href="/"
             className="text-sm sm:text-base tracking-[0.18em] uppercase text-white font-normal"
           >
             KEAGILE DESIGN STUDIO
-          </a>
+          </Link>
 
           <div className="flex items-center gap-3">
             <button
@@ -227,7 +283,7 @@ export default function KeagileDesignStudioPage() {
             </button>
             <button
               type="button"
-              onClick={() => setIsNavOpen((prev) => !prev)}
+              onClick={() => (isNavOpen ? closeMenu() : openMenu())}
               aria-label={isNavOpen ? "Close menu" : "Open menu"}
               aria-expanded={isNavOpen}
               aria-controls="home-navigation"
@@ -242,36 +298,93 @@ export default function KeagileDesignStudioPage() {
           </div>
         </div>
 
-        {isNavOpen && (
-          <nav
-            id="home-navigation"
-            aria-label="Main navigation"
-            className="border-t border-white/10 bg-[#151515] px-6 md:px-12 py-5 text-sm"
-          >
-            <ul className="flex flex-wrap gap-x-8 gap-y-4 text-neutral-300">
-              {[
-                ["The studio", "#studio"],
-                ["Selected work", "#work"],
-                ["How we work", "#process"],
-                ["Press & film", "#press"],
-              ].map(([label, href]) => (
-                <li key={href}>
+        <dialog
+          id="home-navigation"
+          ref={menu}
+          aria-labelledby="home-navigation-title"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeMenu();
+          }}
+          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-[#111111] p-0 text-[#F5F4F0] backdrop:bg-transparent"
+        >
+          <div className="mx-auto flex min-h-full max-w-7xl flex-col px-6 py-5 md:px-12">
+            <div className="flex items-center justify-between gap-4 border-b border-white/25 pb-5">
+              <h2
+                id="home-navigation-title"
+                className="text-sm font-semibold uppercase tracking-[0.18em] sm:text-base"
+              >
+                Keagile Design Studio
+              </h2>
+              <button
+                type="button"
+                onClick={closeMenu}
+                aria-label="Close menu"
+                className="flex min-h-11 cursor-pointer items-center gap-3 text-sm hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+              >
+                Close
+                <X {...ICON_PROPS.ui} />
+              </button>
+            </div>
+            <div className="grid flex-1 items-center gap-10 py-12 md:grid-cols-[2fr_1fr]">
+              <nav
+                aria-label="Main navigation"
+                className="max-w-3xl"
+              >
+                <ul>
+                  {[
+                    ["The studio", "#studio"],
+                    ["Selected work & services", "#work"],
+                    ["How we work", "#process"],
+                    ["Press & film", "#press"],
+                    ["Contact", "#book"],
+                  ].map(([label, href]) => (
+                    <li
+                      key={href}
+                      data-menu-item
+                      className="border-b border-white/25"
+                    >
+                      <a
+                        href={href}
+                        onClick={closeMenu}
+                        className="flex min-h-16 items-baseline justify-between gap-3 py-3 text-4xl tracking-tight hover:text-[#C6BEA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8] sm:text-6xl"
+                      >
+                        {label}
+                        <span aria-hidden="true" className="font-sans text-xl">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="text-sm leading-relaxed text-neutral-300 md:justify-self-end">
+                <p>Gauteng, South Africa</p>
+                <div className="mt-4 flex gap-5">
                   <a
-                    href={href}
-                    onClick={() => setIsNavOpen(false)}
-                    className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                    className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                    href={instagram}
                   >
-                    {label}
+                    Instagram
                   </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+                  <a
+                    className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                    href={youtube}
+                  >
+                    YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </dialog>
       </header>
 
       {/* Hero Section */}
-      <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden border-b border-white/10">
+      <section
+        id="main-content"
+        className="relative isolate flex min-h-[78svh] items-center overflow-hidden border-b border-white/10"
+      >
         <Image
           src="/studio-morning.webp"
           alt=""
@@ -510,7 +623,7 @@ export default function KeagileDesignStudioPage() {
       <footer id="press" className="bg-[#111111]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pb-16 border-b border-white/10">
-            <div>
+            <div id="book">
               <span className="text-xs text-neutral-400 block mb-3">
                 Let’s talk about your project.
               </span>

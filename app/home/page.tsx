@@ -169,7 +169,9 @@ export default function KeagileDesignStudioPage() {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
+  const dialogMenuToggle = useRef<HTMLButtonElement>(null);
   const menuAnimation = useRef<gsap.core.Timeline | null>(null);
+  const onMenuClosed = useRef<(() => void) | null>(null);
   const [formState, setFormState] = useState({
     enquiryType: "Private client",
     name: "",
@@ -182,19 +184,28 @@ export default function KeagileDesignStudioPage() {
   });
   const [submitted, setSubmitted] = useState(false);
 
+  const finishMenuClose = () => {
+    menu.current?.close();
+    const callback = onMenuClosed.current;
+    onMenuClosed.current = null;
+    callback?.();
+  };
+
   useGSAP(() => {
     const dialog = menu.current;
-    const topMenuBar =
-      menuToggle.current?.querySelector<HTMLElement>('[data-menu-bar="top"]');
-    const bottomMenuBar =
-      menuToggle.current?.querySelector<HTMLElement>(
-        '[data-menu-bar="bottom"]',
-      );
-    if (!dialog || !topMenuBar || !bottomMenuBar) return;
+    const menuBars = [
+      menuToggle.current,
+      dialogMenuToggle.current,
+    ].flatMap((button) =>
+      button
+        ? Array.from(button.querySelectorAll<HTMLElement>("[data-menu-bar]"))
+        : [],
+    );
+    if (!dialog || menuBars.length !== 4) return;
 
     menuAnimation.current = gsap.timeline({
       paused: true,
-      onReverseComplete: () => dialog.close(),
+      onReverseComplete: finishMenuClose,
     })
       .fromTo(dialog, { clipPath: "inset(0% 0% 100% 0%)" }, {
         clipPath: "inset(0% 0% 0% 0%)",
@@ -209,12 +220,12 @@ export default function KeagileDesignStudioPage() {
         ease: "power1.out",
         immediateRender: true,
       }, 0.12)
-      .to(topMenuBar, {
+      .to([menuBars[0], menuBars[2]], {
         y: 4,
         rotation: 45,
         duration: 0.25,
       }, 0.12)
-      .to(bottomMenuBar, {
+      .to([menuBars[1], menuBars[3]], {
         y: -4,
         rotation: -45,
         duration: 0.25,
@@ -240,10 +251,15 @@ export default function KeagileDesignStudioPage() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       menuAnimation.current?.pause().progress(0, true);
-      menu.current?.close();
+      finishMenuClose();
     } else {
       menuAnimation.current.reverse();
     }
+  };
+
+  const openEnquiryFromMenu = () => {
+    onMenuClosed.current = () => setIsEnquiryOpen(true);
+    closeMenu();
   };
 
   const nextStep = () => {
@@ -328,73 +344,95 @@ export default function KeagileDesignStudioPage() {
             event.preventDefault();
             closeMenu();
           }}
-          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-[#111111] p-0 text-[#F5F4F0] backdrop:bg-transparent"
+          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-[#111111] p-0 text-[#F5F4F0] backdrop:bg-transparent"
         >
-          <div className="mx-auto flex min-h-full max-w-7xl flex-col px-6 py-5 md:px-12">
-            <div className="flex items-center justify-between gap-4 border-b border-white/25 pb-5">
-              <h2
-                id="home-navigation-title"
-                className="text-sm font-semibold uppercase tracking-[0.18em] sm:text-base"
+          <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-6 md:px-12">
+            <div className="flex h-20 items-center justify-between gap-4 border-b border-white/25">
+              <Link
+                href="/"
+                className="text-sm font-normal uppercase tracking-[0.18em] text-white sm:text-base"
               >
-                Keagile Design Studio
-              </h2>
-              <button
-                type="button"
-                onClick={closeMenu}
-                aria-label="Close menu"
-                className="flex min-h-11 cursor-pointer items-center gap-3 text-sm hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
-              >
-                Close
-                <X {...ICON_PROPS.ui} />
-              </button>
+                KEAGILE DESIGN STUDIO
+              </Link>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={openEnquiryFromMenu}
+                  className="rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] px-5 py-2.5 text-sm font-medium text-[#111111] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                >
+                  Enquire
+                </button>
+                <button
+                  ref={dialogMenuToggle}
+                  type="button"
+                  onClick={closeMenu}
+                  aria-label="Close menu"
+                  aria-expanded={isNavOpen}
+                  aria-controls="home-navigation"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-neutral-200 transition-colors hover:border-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="grid h-4 w-5 place-items-center"
+                  >
+                    <span
+                      data-menu-bar="top"
+                      className="relative -top-[3px] col-start-1 row-start-1 h-px w-full bg-current"
+                    />
+                    <span
+                      data-menu-bar="bottom"
+                      className="relative top-[3px] col-start-1 row-start-1 h-px w-full bg-current"
+                    />
+                  </span>
+                </button>
+              </div>
             </div>
-            <div className="grid flex-1 items-center gap-10 py-12 md:grid-cols-[2fr_1fr]">
-              <nav
-                aria-label="Main navigation"
-                className="max-w-3xl"
-              >
-                <ul>
-                  {[
-                    ["The studio", "#studio"],
-                    ["Selected work & services", "#work"],
-                    ["How we work", "#process"],
-                    ["Press & film", "#press"],
-                    ["Contact", "#book"],
-                  ].map(([label, href]) => (
-                    <li
-                      key={href}
-                      data-menu-item
-                      className="border-b border-white/25"
-                    >
-                      <a
-                        href={href}
-                        onClick={closeMenu}
-                        className="flex min-h-16 items-baseline justify-between gap-3 py-3 text-4xl tracking-tight hover:text-[#C6BEA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8] sm:text-6xl"
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="grid min-h-full items-center gap-10 py-12 md:grid-cols-[2fr_1fr]">
+                <nav aria-label="Main navigation" className="max-w-3xl">
+                  <ul>
+                    {[
+                      ["The studio", "#studio"],
+                      ["Selected work & services", "#work"],
+                      ["How we work", "#process"],
+                      ["Press & film", "#press"],
+                      ["Contact", "#book"],
+                    ].map(([label, href]) => (
+                      <li
+                        key={href}
+                        data-menu-item
+                        className="border-b border-white/25"
                       >
-                        {label}
-                        <span aria-hidden="true" className="font-sans text-xl">
-                          ↗
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="text-sm leading-relaxed text-neutral-300 md:justify-self-end">
-                <p>Gauteng, South Africa</p>
-                <div className="mt-4 flex gap-5">
-                  <a
-                    className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
-                    href={instagram}
-                  >
-                    Instagram
-                  </a>
-                  <a
-                    className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
-                    href={youtube}
-                  >
-                    YouTube
-                  </a>
+                        <a
+                          href={href}
+                          onClick={closeMenu}
+                          className="flex min-h-16 items-baseline justify-between gap-3 py-3 text-4xl tracking-tight hover:text-[#C6BEA8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8] sm:text-6xl"
+                        >
+                          {label}
+                          <span aria-hidden="true" className="font-sans text-xl">
+                            ↗
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <div className="text-sm leading-relaxed text-neutral-300 md:justify-self-end">
+                  <p>Gauteng, South Africa</p>
+                  <div className="mt-4 flex gap-5">
+                    <a
+                      className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                      href={instagram}
+                    >
+                      Instagram
+                    </a>
+                    <a
+                      className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                      href={youtube}
+                    >
+                      YouTube
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

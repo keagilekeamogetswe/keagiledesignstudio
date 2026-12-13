@@ -193,6 +193,7 @@ export default function KeagileDesignStudioPage() {
 
   useGSAP(() => {
     const dialog = menu.current;
+    const header = dialog?.parentElement;
     const menuBars = [
       menuToggle.current,
       dialogMenuToggle.current,
@@ -201,8 +202,23 @@ export default function KeagileDesignStudioPage() {
         ? Array.from(button.querySelectorAll<HTMLElement>("[data-menu-bar]"))
         : [],
     );
-    if (!dialog || menuBars.length !== 4) return;
+    const enquireButtons = header
+      ? Array.from(
+          header.querySelectorAll<HTMLElement>("[data-menu-enquire]"),
+        )
+      : [];
+    const closeButtons = header
+      ? Array.from(header.querySelectorAll<HTMLElement>("[data-menu-close]"))
+      : [];
+    if (
+      !dialog ||
+      menuBars.length !== 4 ||
+      enquireButtons.length !== 2 ||
+      closeButtons.length !== 2
+    ) return;
 
+    gsap.set(enquireButtons, { autoAlpha: 1, x: 0 });
+    gsap.set(closeButtons, { autoAlpha: 0, x: -16 });
     menuAnimation.current = gsap.timeline({
       paused: true,
       onReverseComplete: finishMenuClose,
@@ -230,6 +246,19 @@ export default function KeagileDesignStudioPage() {
         rotation: -45,
         duration: 0.25,
       }, 0.12);
+    menuAnimation.current
+      .to(enquireButtons, {
+        autoAlpha: 0,
+        x: 24,
+        duration: 0.28,
+        ease: "power2.in",
+      }, 0.1)
+      .to(closeButtons, {
+        autoAlpha: 1,
+        x: 0,
+        duration: 0.28,
+        ease: "power2.out",
+      }, 0.18);
 
     return () => { menuAnimation.current = null; };
   }, { scope: menu });
@@ -306,13 +335,28 @@ export default function KeagileDesignStudioPage() {
           </Link>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setIsEnquiryOpen(true)}
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] text-[#111111] text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
-            >
-              Enquire
-            </button>
+            <div className="relative h-10 w-[5.5rem] shrink-0">
+              <button
+                type="button"
+                data-menu-enquire
+                aria-hidden={isNavOpen}
+                tabIndex={isNavOpen ? -1 : 0}
+                onClick={() => setIsEnquiryOpen(true)}
+                className="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] text-sm font-medium text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+              >
+                Enquire
+              </button>
+              <button
+                type="button"
+                data-menu-close
+                aria-hidden={!isNavOpen}
+                tabIndex={isNavOpen ? 0 : -1}
+                onClick={closeMenu}
+                className="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-full text-sm font-medium text-neutral-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+              >
+                Close
+              </button>
+            </div>
             <button
               ref={menuToggle}
               type="button"
@@ -355,13 +399,28 @@ export default function KeagileDesignStudioPage() {
                 KEAGILE DESIGN STUDIO
               </Link>
               <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={openEnquiryFromMenu}
-                  className="rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] px-5 py-2.5 text-sm font-medium text-[#111111] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
-                >
-                  Enquire
-                </button>
+                <div className="relative h-10 w-[5.5rem] shrink-0">
+                  <button
+                    type="button"
+                    data-menu-enquire
+                    aria-hidden={isNavOpen}
+                    tabIndex={isNavOpen ? -1 : 0}
+                    onClick={openEnquiryFromMenu}
+                    className="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] text-sm font-medium text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                  >
+                    Enquire
+                  </button>
+                  <button
+                    type="button"
+                    data-menu-close
+                    aria-hidden={!isNavOpen}
+                    tabIndex={isNavOpen ? 0 : -1}
+                    onClick={closeMenu}
+                    className="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-full text-sm font-medium text-neutral-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                  >
+                    Close
+                  </button>
+                </div>
                 <button
                   ref={dialogMenuToggle}
                   type="button"

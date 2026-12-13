@@ -326,10 +326,10 @@ export default function KeagileDesignStudioPage() {
     <div className="min-h-screen bg-[#111111] text-[#F5F4F0] font-sans antialiased selection:bg-[#C6BEA8] selection:text-[#111111]">
       {/* Navigation */}
       <header className="sticky top-0 z-40 bg-[#111111]/90 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto flex h-20 items-center justify-between gap-4 px-4 sm:px-6 md:px-12">
           <Link
             href="/"
-            className="text-sm sm:text-base tracking-[0.18em] uppercase text-white font-normal"
+            className="min-w-0 flex-1 truncate text-sm font-normal uppercase tracking-[0.18em] text-white sm:flex-none sm:text-base"
           >
             KEAGILE DESIGN STUDIO
           </Link>
@@ -390,11 +390,11 @@ export default function KeagileDesignStudioPage() {
           }}
           className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-[#111111] p-0 text-[#F5F4F0] backdrop:bg-transparent"
         >
-          <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-6 md:px-12">
+          <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 md:px-12">
             <div className="flex h-20 items-center justify-between gap-4 border-b border-white/25">
               <Link
                 href="/"
-                className="text-sm font-normal uppercase tracking-[0.18em] text-white sm:text-base"
+                className="min-w-0 flex-1 truncate text-sm font-normal uppercase tracking-[0.18em] text-white sm:flex-none sm:text-base"
               >
                 KEAGILE DESIGN STUDIO
               </Link>
@@ -428,7 +428,7 @@ export default function KeagileDesignStudioPage() {
                   aria-label="Close menu"
                   aria-expanded={isNavOpen}
                   aria-controls="home-navigation"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-neutral-200 transition-colors hover:border-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 text-neutral-200 transition-colors hover:border-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
                 >
                   <span
                     aria-hidden="true"

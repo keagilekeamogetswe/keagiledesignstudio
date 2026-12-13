@@ -20,9 +20,22 @@
 }
 
 body {
-  background: var(--background);
+  isolation: isolate;
+  background: #141315;
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+body::before {
+  position: fixed;
+  inset: -48px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(18px);
+  background:
+    linear-gradient(112deg, rgb(14 13 15 / 18%), rgb(14 13 15 / 55%)),
+    url("/studio-cinematic-gradient.webp") 64% center / cover no-repeat;
+  content: "";
 }
 
 body:has(#studio-menu[open]) {
@@ -45,6 +58,32 @@ body:has(#studio-menu[open]) {
 }
 
 @layer components {
+  .studio-page {
+    @apply text-[#f3efea];
+    color-scheme: dark;
+  }
+
+  .studio-editorial-shell {
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-10 lg:px-16;
+  }
+
+  .studio-chapter {
+    @apply scroll-mt-6 py-16 sm:py-24;
+  }
+
+  .studio-kicker {
+    @apply flex items-center gap-3 text-sm font-medium text-[#dfbd91];
+  }
+
+  .studio-kicker::before {
+    @apply h-px w-6 bg-current;
+    content: "";
+  }
+
+  .studio-row-icon {
+    @apply grid size-10 shrink-0 place-items-center rounded-full border border-white/25 text-[#dfbd91];
+  }
+
   .studio-shell {
     @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-12;
   }
@@ -60,4 +99,32 @@ body:has(#studio-menu[open]) {
   .studio-link {
     @apply underline decoration-current/50 underline-offset-4 hover:decoration-current;
   }
+}
+
+* {
+  scrollbar-color: #8d7b5c #1a1918;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1a1918;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid #1a1918;
+  border-radius: 9999px;
+  background: #8d7b5c;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #c6a66f;
+}
+
+*::-webkit-scrollbar-corner {
+  background: #1a1918;
 }

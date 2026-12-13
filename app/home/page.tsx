@@ -217,32 +217,21 @@ export default function KeagileDesignStudioPage() {
             KEAGILE DESIGN STUDIO
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-300">
-            <a href="#studio" className="hover:text-white transition-colors">
-              The studio
-            </a>
-            <a href="#work" className="hover:text-white transition-colors">
-              Selected work
-            </a>
-            <a href="#process" className="hover:text-white transition-colors">
-              How we work
-            </a>
-            <a href="#press" className="hover:text-white transition-colors">
-              Press & film
-            </a>
-          </nav>
-
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setIsEnquiryOpen(true)}
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] text-[#111111] text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#D5CEC0] to-[#B0A899] text-[#111111] text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
             >
               Enquire
             </button>
             <button
+              type="button"
               onClick={() => setIsNavOpen((prev) => !prev)}
               aria-label={isNavOpen ? "Close menu" : "Open menu"}
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-neutral-200 hover:border-white hover:text-white transition-colors cursor-pointer"
+              aria-expanded={isNavOpen}
+              aria-controls="home-navigation"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-neutral-200 hover:border-white hover:text-white transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
             >
               {isNavOpen ? (
                 <X {...ICON_PROPS.ui} />
@@ -254,48 +243,30 @@ export default function KeagileDesignStudioPage() {
         </div>
 
         {isNavOpen && (
-          <div className="border-t border-white/10 bg-[#151515] px-6 md:px-12 py-5 flex flex-wrap items-center justify-between gap-4 text-sm">
-            <div className="flex flex-wrap items-center gap-6 text-neutral-300">
-              <a
-                href="#studio"
-                onClick={() => setIsNavOpen(false)}
-                className="hover:text-white"
-              >
-                The studio
-              </a>
-              <a
-                href="#work"
-                onClick={() => setIsNavOpen(false)}
-                className="hover:text-white"
-              >
-                Selected work
-              </a>
-              <a
-                href="#process"
-                onClick={() => setIsNavOpen(false)}
-                className="hover:text-white"
-              >
-                How we work
-              </a>
-              <a
-                href="#press"
-                onClick={() => setIsNavOpen(false)}
-                className="hover:text-white"
-              >
-                Press & film
-              </a>
-            </div>
-            <button
-              onClick={() => {
-                setIsNavOpen(false);
-                setIsEnquiryOpen(true);
-              }}
-              className="text-[#C6BEA8] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>Let’s talk about your project</span>
-              <ArrowUpRight {...ICON_PROPS.action} />
-            </button>
-          </div>
+          <nav
+            id="home-navigation"
+            aria-label="Main navigation"
+            className="border-t border-white/10 bg-[#151515] px-6 md:px-12 py-5 text-sm"
+          >
+            <ul className="flex flex-wrap gap-x-8 gap-y-4 text-neutral-300">
+              {[
+                ["The studio", "#studio"],
+                ["Selected work", "#work"],
+                ["How we work", "#process"],
+                ["Press & film", "#press"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    onClick={() => setIsNavOpen(false)}
+                    className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6BEA8]"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
       </header>
 

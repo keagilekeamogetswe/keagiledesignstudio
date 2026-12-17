@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { directMessage } from "./studio-content";
 
-const fieldStyle = "w-full rounded-none border-b border-[#a79a83] bg-transparent py-2 text-[#262018] focus-visible:outline-2 focus-visible:outline-offset-2";
+const fieldStyle = "w-full rounded-none border-b border-white/30 bg-transparent py-2 text-[#f3efea] focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export default function Enquiry() {
   const [kind, setKind] = useState("Private client");
@@ -43,9 +43,9 @@ export default function Enquiry() {
         <label className="grid gap-1">{isPrivate ? "Budget range" : "Scope or budget"}<input className={fieldStyle} name={isPrivate ? "Budget range" : "Scope or budget"} /></label>
       </div>
       <label className="grid gap-1">Tell us about it<textarea className={fieldStyle} name="Brief" rows={3} required /></label>
-      <button type="submit" className="w-fit cursor-pointer bg-[#262018] px-5 py-3 text-[#f6efe2] hover:bg-[#46372a]">Prepare enquiry</button>
+      <button type="submit" className="w-fit cursor-pointer rounded-full bg-[#f3efea] px-5 py-3 text-[#1a1918] hover:bg-[#dfbd91]">Prepare enquiry</button>
       {brief && (
-        <div className="grid gap-3 border-t border-[#a79a83] pt-4">
+        <div className="grid gap-3 border-t border-white/30 pt-4">
           <p>Copy your brief, then paste it into a message to the studio on Instagram.</p>
           <textarea aria-label="Prepared enquiry" className={fieldStyle} value={brief} readOnly rows={5} onFocus={(event) => event.currentTarget.select()} />
           <div className="flex flex-wrap gap-5">

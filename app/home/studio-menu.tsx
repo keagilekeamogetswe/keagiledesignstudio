@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { instagram, youtube } from "./studio-content";
+import { AppearanceSettings } from "../theme";
 
 gsap.registerPlugin(useGSAP);
 
@@ -30,6 +31,7 @@ export default function StudioMenu() {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   const animation = useRef<gsap.core.Timeline | null>(null);
+  const [menuTab, setMenuTab] = useState<"navigation" | "appearance">("navigation");
 
   useGSAP(() => {
     const dialog = menu.current;
@@ -81,7 +83,7 @@ export default function StudioMenu() {
   if (pathname === "/" || pathname === "/home") return null;
 
   return (
-    <header className="relative z-20 text-[#f3efea]">
+    <header className="studio-site-header relative z-20 text-[#f3efea]">
       <div className="studio-editorial-shell">
         <div className="flex items-center justify-between gap-4 border-b border-[#f6efe2]/30 py-5">
           <Link href="/" className="text-sm font-semibold uppercase tracking-[.18em] sm:text-base">
@@ -119,7 +121,49 @@ export default function StudioMenu() {
               <MenuIcon />
             </button>
           </div>
-          <div className="grid flex-1 items-center gap-10 py-12 md:grid-cols-[2fr_1fr]">
+          <div role="tablist" aria-label="Menu sections" className="flex gap-6 border-b border-white/25 py-4">
+            <button
+              type="button"
+              role="tab"
+              id="studio-navigation-tab"
+              aria-selected={menuTab === "navigation"}
+              tabIndex={menuTab === "navigation" ? 0 : -1}
+              aria-controls="studio-navigation-panel"
+              onClick={() => setMenuTab("navigation")}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                const nextTab = menuTab === "navigation" ? "appearance" : "navigation";
+                setMenuTab(nextTab);
+                document.getElementById(`studio-${nextTab}-tab`)?.focus();
+              }}
+              className="cursor-pointer text-sm underline decoration-transparent underline-offset-8 aria-selected:decoration-current"
+            >
+              Explore
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="studio-appearance-tab"
+              aria-selected={menuTab === "appearance"}
+              tabIndex={menuTab === "appearance" ? 0 : -1}
+              aria-controls="studio-navigation-panel"
+              onClick={() => setMenuTab("appearance")}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                const nextTab = menuTab === "navigation" ? "appearance" : "navigation";
+                setMenuTab(nextTab);
+                document.getElementById(`studio-${nextTab}-tab`)?.focus();
+              }}
+              className="cursor-pointer text-sm underline decoration-transparent underline-offset-8 aria-selected:decoration-current"
+            >
+              Appearance
+            </button>
+          </div>
+          <div id="studio-navigation-panel" role="tabpanel" aria-labelledby={menuTab === "navigation" ? "studio-navigation-tab" : "studio-appearance-tab"} className="grid flex-1 items-center gap-10 py-8 md:grid-cols-[2fr_1fr]">
+            {menuTab === "navigation" ? (
+            <>
             <nav aria-label="Main navigation">
               <ul className="max-w-3xl">
                 {links.map(([label, href]) => (
@@ -138,6 +182,10 @@ export default function StudioMenu() {
                 <a className="underline underline-offset-4" href={youtube}>YouTube</a>
               </div>
             </div>
+            </>
+            ) : (
+              <AppearanceSettings />
+            )}
           </div>
         </div>
       </dialog>

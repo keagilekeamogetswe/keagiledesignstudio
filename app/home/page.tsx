@@ -20,6 +20,7 @@ import {
   Lamp,
 } from "lucide-react";
 import { instagram, youtube } from "./studio-content";
+import { AppearanceSettings } from "../theme";
 
 gsap.registerPlugin(useGSAP);
 
@@ -167,6 +168,7 @@ export default function KeagileDesignStudioPage() {
   >(null);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [menuTab, setMenuTab] = useState<"navigation" | "appearance">("navigation");
   const menu = useRef<HTMLDialogElement>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const dialogMenuToggle = useRef<HTMLButtonElement>(null);
@@ -323,7 +325,7 @@ export default function KeagileDesignStudioPage() {
   const currentStep = PROCESS_STEPS[activeStepIndex];
 
   return (
-    <div className="min-h-screen bg-[#111111] text-[#F5F4F0] font-sans antialiased selection:bg-[#C6BEA8] selection:text-[#111111]">
+    <div className="studio-home min-h-screen bg-[#111111] text-[#F5F4F0] font-sans antialiased selection:bg-[#C6BEA8] selection:text-[#111111]">
       {/* Navigation */}
       <header className="sticky top-0 z-40 bg-[#111111]/90 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto flex h-20 items-center justify-between gap-4 px-4 sm:px-6 md:px-12">
@@ -447,7 +449,49 @@ export default function KeagileDesignStudioPage() {
               </div>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">
-              <div className="grid min-h-full items-center gap-10 py-12 md:grid-cols-[2fr_1fr]">
+              <div role="tablist" aria-label="Menu sections" className="flex gap-6 border-b border-white/25 py-4">
+                <button
+                  type="button"
+                  role="tab"
+                  id="home-navigation-tab"
+                  aria-selected={menuTab === "navigation"}
+                  tabIndex={menuTab === "navigation" ? 0 : -1}
+                  aria-controls="home-navigation-panel"
+                  onClick={() => setMenuTab("navigation")}
+                  onKeyDown={(event) => {
+                    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                    event.preventDefault();
+                    const nextTab = menuTab === "navigation" ? "appearance" : "navigation";
+                    setMenuTab(nextTab);
+                    document.getElementById(`home-${nextTab}-tab`)?.focus();
+                  }}
+                  className="cursor-pointer text-sm underline decoration-transparent underline-offset-8 aria-selected:decoration-current"
+                >
+                  Explore
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="home-appearance-tab"
+                  aria-selected={menuTab === "appearance"}
+                  tabIndex={menuTab === "appearance" ? 0 : -1}
+                  aria-controls="home-navigation-panel"
+                  onClick={() => setMenuTab("appearance")}
+                  onKeyDown={(event) => {
+                    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                    event.preventDefault();
+                    const nextTab = menuTab === "navigation" ? "appearance" : "navigation";
+                    setMenuTab(nextTab);
+                    document.getElementById(`home-${nextTab}-tab`)?.focus();
+                  }}
+                  className="cursor-pointer text-sm underline decoration-transparent underline-offset-8 aria-selected:decoration-current"
+                >
+                  Appearance
+                </button>
+              </div>
+              <div id="home-navigation-panel" role="tabpanel" aria-labelledby={menuTab === "navigation" ? "home-navigation-tab" : "home-appearance-tab"} className="py-8">
+              {menuTab === "navigation" ? (
+              <div className="grid min-h-full items-center gap-10 md:grid-cols-[2fr_1fr]">
                 <nav aria-label="Main navigation" className="max-w-3xl">
                   <ul>
                     {[
@@ -493,9 +537,13 @@ export default function KeagileDesignStudioPage() {
                     </a>
                   </div>
                 </div>
+                </div>
+                ) : (
+                  <AppearanceSettings />
+                )}
+                </div>
               </div>
             </div>
-          </div>
         </dialog>
       </header>
 
@@ -512,8 +560,8 @@ export default function KeagileDesignStudioPage() {
           sizes="100vw"
           className="object-cover object-center opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/80 to-[#111111]/25" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/75 via-transparent to-[#111111]/35" aria-hidden="true" />
+        <div className="studio-home-hero-shade-main absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/80 to-[#111111]/25" aria-hidden="true" />
+        <div className="studio-home-hero-shade-bottom absolute inset-0 bg-gradient-to-t from-[#111111]/75 via-transparent to-[#111111]/35" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto w-full px-6 md:px-12 py-24 md:py-36">
           <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-[#C6BEA8] mb-6">
             INTERIOR DESIGN · STYLING · SPATIAL CONCEPTS

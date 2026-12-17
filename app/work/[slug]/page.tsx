@@ -21,22 +21,22 @@ export default async function WorkPage({ params }: WorkPageProps) {
   if (!entry) notFound();
 
   return (
-    <main id="main-content" className="flex-1 bg-[#f5efe3] text-[#262018]">
-      <header className="bg-[#30271d] text-[#f6efe2]">
-        <div className="studio-shell pb-14 pt-32 md:pb-24 md:pt-40">
-          <Link href="/#rooms" className="studio-link text-sm">← Selected work</Link>
-          <p className="studio-label mt-8 text-[#e8ca8f]">{entry.category}</p>
-          <h1 className="studio-heading mt-4">{entry.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg text-[#dccdb6]">{entry.summary}</p>
+    <main id="main-content" className="studio-page flex-1">
+      <header className="border-b border-white/15">
+        <div className="studio-editorial-shell py-14 md:py-24">
+          <Link href="/#selected-work" className="studio-link text-sm">← Selected work</Link>
+          <p className="studio-kicker mt-8">{entry.category}</p>
+          <h1 className="mt-4 text-4xl tracking-tight sm:text-6xl">{entry.title}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-[#c6bfb6]">{entry.summary}</p>
         </div>
       </header>
-      <article className="studio-shell grid gap-10 py-14 md:grid-cols-[1.6fr_1fr] md:py-24">
+      <article className="studio-editorial-shell grid gap-10 py-14 md:grid-cols-[1.6fr_1fr] md:py-24">
         <div className="max-w-2xl">
-          <h2 className="mb-5 font-serif text-3xl">The work</h2>
+          <h2 className="mb-5 text-3xl tracking-tight">The work</h2>
           <p className="text-lg leading-relaxed">{entry.detail}</p>
           <a href={entry.source} className="studio-link mt-7 inline-block">{entry.sourceLabel} <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="border-t border-[#bfb29d] pt-5">
+        <div className="border-t border-white/15 pt-5">
           <h2 className="studio-label">Scope</h2>
           <p className="mt-3 leading-relaxed">{entry.scope}</p>
           <Link href="/#book" className="studio-link mt-6 inline-block">Discuss a project <span aria-hidden="true">↗</span></Link>

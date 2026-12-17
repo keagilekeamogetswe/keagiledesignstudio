@@ -7,39 +7,63 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export default function HeroMotion({ children }: { children: ReactNode }) {
-  const backdrop = useRef<HTMLDivElement>(null);
+export default function HeroMotion({ children, className }: { children: ReactNode; className: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const picture = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    const element = backdrop.current;
-    if (!element) return;
+  useGSAP(
+    () => {
+      const viewport = frame.current;
+      const element = picture.current;
+      if (!viewport || !element) return;
 
-    const media = gsap.matchMedia();
-    media.add("(min-width: 64rem) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(
-        element.querySelectorAll("img"),
-        { scale: 1.1 },
-        { scale: 1, duration: 1.7, ease: "power3.out", clearProps: "transform" },
+      const media = gsap.matchMedia();
+      media.add(
+        "(prefers-reduced-motion: no-preference)",
+        () => {
+          const reveal = gsap.fromTo(
+            element.querySelectorAll("img"),
+            { scale: 1.08 },
+            {
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              paused: true,
+            },
+          );
+
+          const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.15) return;
+            reveal.play();
+            observer.disconnect();
+          }, { threshold: 0.15 });
+          observer.observe(viewport);
+
+          gsap.fromTo(element, { yPercent: -6 }, {
+            yPercent: 6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: viewport,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+
+          return () => observer.disconnect();
+        },
       );
 
-      gsap.to(element, {
-        yPercent: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element.closest("section") ?? element,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    return () => media.revert();
-  }, { scope: backdrop });
+      return () => media.revert();
+    },
+    { scope: frame },
+  );
 
   return (
-    <div ref={backdrop} aria-hidden="true" className="pointer-events-none absolute inset-0 lg:inset-y-[-10%]">
-      {children}
+    <div ref={frame} className={`relative overflow-hidden ${className}`}>
+      <div ref={picture} className="absolute -inset-x-[4%] -inset-y-[12%] motion-reduce:inset-0">
+        {children}
+      </div>
     </div>
   );
 }

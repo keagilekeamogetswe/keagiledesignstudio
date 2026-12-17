@@ -1,6 +1,5 @@
-import Image from "next/image";
-import HeroMotion from "./hero-motion";
 import PhotoCarousel from "./photo-carousel";
+import HeroMotion from "./hero-motion";
 
 const FEATURED_PROJECT = {
   image:
@@ -26,6 +25,19 @@ const BENTO_TILES = [
   },
 ];
 
+const SIDE_PEEK_TILES = [
+  {
+    image:
+      "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80",
+    alt: "A round white table with gray chairs in a bright corner",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+    alt: "A white oval table and a single chair beside tall windows",
+  },
+];
+
 function Photo({
   project,
   className,
@@ -34,67 +46,73 @@ function Photo({
   className: string;
 }) {
   return (
-    <div
-      className={`relative overflow-hidden bg-[#262018] ${className}`}
-    >
+    <HeroMotion className={`rounded-2xl bg-neutral-900 ${className}`}>
       <img
         src={project.image}
         alt={project.alt}
         loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="h-full w-full object-cover"
       />
-    </div>
+    </HeroMotion>
   );
 }
 
+const HERO_BACKGROUND_IMAGE = "/interior-sketch-pencil.webp";
+
 export default function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-svh items-end overflow-clip bg-[#1a130d] text-[#f6efe2]">
-      <HeroMotion>
-        <Image
-          src="/studio-morning.webp"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[68%_center] lg:object-center"
-        />
-      </HeroMotion>
-      <div className="studio-hero-shade pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="studio-shell relative pb-[clamp(3rem,10svh,8rem)] pt-32">
-        <p className="studio-label text-[#f3d29c]">Interior design · Styling · Spatial concepts</p>
-        <h1 className="mt-5 font-serif text-[clamp(2.85rem,8.6vw,8.5rem)] leading-[.94] tracking-[-.065em]">
-          Rooms that feel<br className="hidden sm:block" /> like morning.
-        </h1>
-        <p className="mt-6 max-w-md text-base leading-relaxed text-[#f0e4d1] sm:text-lg">
-          Interiors and bespoke objects shaped by Tswana heritage and the way we live today.
+    <section
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden border-b border-white/15"
+    >
+      <div
+        aria-hidden="true"
+        style={{ backgroundImage: `url("${HERO_BACKGROUND_IMAGE}")` }}
+        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-fixed opacity-20"
+      />
+
+      <div className="studio-editorial-shell relative z-10 flex min-h-[52svh] flex-col justify-center py-[clamp(3.5rem,10svh,8rem)]">
+        <p className="studio-kicker">
+          01 <span aria-hidden="true">/</span> Studio profile
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-          <a href="#book" className="inline-flex min-h-11 items-center bg-[#f6efe2] px-5 py-3 text-sm font-medium text-[#262018] transition hover:bg-[#e8ca8f]">
-            Book a Design Consultation
-          </a>
-          <a href="#rooms" className="studio-link inline-flex min-h-11 items-center gap-2 text-sm font-medium">
-            View Work <span aria-hidden="true">↓</span>
-          </a>
-        </div>
+        <h1
+          id="hero-title"
+          className="mt-7 max-w-[14ch] text-balance text-[clamp(3rem,8.5vw,8rem)] leading-[.98] tracking-[-.06em]"
+        >
+          Before we draw
+        </h1>
+        <p className="mt-7 max-w-[42ch] text-pretty text-lg leading-relaxed text-[#c6bfb6] sm:text-xl">
+          We ask what happens in the room on an ordinary day. What needs more
+          space? Where does the light fall? The answers guide the layout, the
+          finishes and what we make for the room.
+        </p>
       </div>
     </section>
   );
 }
 
-export function StudioGallery() {
+export function RoomGallery() {
   return (
-    <div className="studio-shell pb-12 text-[#f6efe2]">
+    <div id="rooms" className="mt-10 scroll-mt-6 sm:mt-14">
       <PhotoCarousel>
         {[FEATURED_PROJECT, ...BENTO_TILES].map((project) => (
           <Photo key={project.image} project={project} className="aspect-[4/3]" />
         ))}
       </PhotoCarousel>
-      <div className="hidden aspect-[16/9] grid-cols-[3fr_1fr] gap-3 sm:grid">
-        <Photo project={FEATURED_PROJECT} className="w-full" />
-        <div className="grid auto-rows-fr gap-3">
-          {BENTO_TILES.map((project) => (
-            <Photo key={project.image} project={project} className="w-full" />
+      <div className="hidden aspect-[16/9] grid-cols-[2fr_1fr] gap-3 sm:grid lg:grid-cols-[2fr_1fr_1fr]">
+        <Photo project={FEATURED_PROJECT} className="min-h-0" />
+        <div className="grid min-h-0 grid-rows-3 gap-3 lg:grid-rows-2">
+          {BENTO_TILES.map((project, index) => (
+            <Photo
+              key={project.image}
+              project={project}
+              className={index === 2 ? "min-h-0 lg:hidden" : "min-h-0"}
+            />
+          ))}
+        </div>
+        <div className="hidden min-h-0 grid-rows-3 gap-3 lg:grid">
+          {[...SIDE_PEEK_TILES, BENTO_TILES[2]].map((project) => (
+            <Photo key={project.image} project={project} className="min-h-0" />
           ))}
         </div>
       </div>

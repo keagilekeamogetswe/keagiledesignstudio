@@ -3,40 +3,100 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { usePathname } from "next/navigation";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { instagram, youtube } from "./studio-content";
+
+gsap.registerPlugin(useGSAP);
 
 const links = [
   ["The Studio", "/#studio"],
-  ["Selected Work", "/#rooms"],
+  ["Selected Work", "/#selected-work"],
   ["Services", "/#services"],
   ["Press & Film", "/#press"],
   ["Contact", "/#book"],
 ];
 
+function MenuIcon() {
+  return (
+    <span aria-hidden="true" className="grid h-4 w-6 shrink-0 place-items-center">
+      <span data-menu-bar="top" className="relative -top-[4px] col-start-1 row-start-1 h-px w-full bg-current" />
+      <span data-menu-bar="bottom" className="relative top-[4px] col-start-1 row-start-1 h-px w-full bg-current" />
+    </span>
+  );
+}
+
 export default function StudioMenu() {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
+  const animation = useRef<gsap.core.Timeline | null>(null);
+
+  useGSAP(() => {
+    const dialog = menu.current;
+    if (!dialog) return;
+
+    animation.current = gsap.timeline({
+      paused: true,
+      onReverseComplete: () => dialog.close(),
+    })
+      .fromTo(dialog, { clipPath: "inset(0% 0% 100% 0%)" }, {
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.48,
+        ease: "power3.inOut",
+      })
+      .to(dialog.querySelector('[data-menu-bar="top"]'), { y: 4, rotation: 45, duration: 0.25 }, 0.12)
+      .to(dialog.querySelector('[data-menu-bar="bottom"]'), { y: -4, rotation: -45, duration: 0.25 }, 0.12)
+      .fromTo(dialog.querySelectorAll("[data-menu-item]"), { opacity: 0, y: 12 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.36,
+        stagger: 0.075,
+        ease: "power1.out",
+        immediateRender: true,
+      });
+
+    return () => { animation.current = null; };
+  }, { scope: menu });
+
+  function openMenu() {
+    menu.current?.showModal();
+    const timeline = animation.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timeline?.pause().progress(1);
+    } else {
+      timeline?.play();
+    }
+  }
+
+  function closeMenu() {
+    const timeline = animation.current;
+    if (!timeline?.progress() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timeline?.pause().progress(0, true);
+      menu.current?.close();
+    } else {
+      timeline.reverse();
+    }
+  }
 
   if (pathname === "/" || pathname === "/home") return null;
 
   return (
-    <header className="absolute inset-x-0 top-0 z-20 text-[#f6efe2]">
-      <div className="studio-shell">
+    <header className="relative z-20 text-[#f3efea]">
+      <div className="studio-editorial-shell">
         <div className="flex items-center justify-between gap-4 border-b border-[#f6efe2]/30 py-5">
           <Link href="/" className="text-sm font-semibold uppercase tracking-[.18em] sm:text-base">
             Keagile Design Studio
           </Link>
           <div className="flex items-center gap-6">
-            <Link href="/#book" className="hidden text-sm underline decoration-white/40 underline-offset-4 sm:inline">Enquire</Link>
             <button
               type="button"
               aria-haspopup="dialog"
               aria-controls="studio-menu"
               className="flex min-h-11 cursor-pointer items-center gap-3 text-sm"
-              onClick={() => menu.current?.showModal()}
+              onClick={openMenu}
             >
               Menu
-              <span aria-hidden="true" className="h-2.5 w-6 border-y border-current" />
+              <MenuIcon />
             </button>
           </div>
         </div>
@@ -45,19 +105,26 @@ export default function StudioMenu() {
         id="studio-menu"
         ref={menu}
         aria-labelledby="studio-menu-title"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-[#262018] text-[#f6efe2]"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
+        className="studio-page m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-[#1a1918] backdrop:bg-transparent"
       >
-        <div className="mx-auto flex min-h-full max-w-[1440px] flex-col px-5 py-5 sm:px-8 md:px-12">
-          <div className="flex items-center justify-between border-b border-white/25 pb-5">
-            <h2 id="studio-menu-title" className="text-sm font-semibold uppercase tracking-[.18em]">Keagile Design Studio</h2>
-            <button type="button" className="min-h-11 cursor-pointer px-3 text-sm" onClick={() => menu.current?.close()}>Close <span aria-hidden="true">×</span></button>
+        <div className="studio-editorial-shell flex min-h-full flex-col py-5">
+          <div className="flex items-center justify-between gap-4 border-b border-white/25 pb-5">
+            <h2 id="studio-menu-title" className="text-sm font-semibold uppercase tracking-[.18em] sm:text-base">Keagile Design Studio</h2>
+            <button type="button" className="flex min-h-11 cursor-pointer items-center gap-3 text-sm" onClick={closeMenu}>
+              Close
+              <MenuIcon />
+            </button>
           </div>
           <div className="grid flex-1 items-center gap-10 py-12 md:grid-cols-[2fr_1fr]">
             <nav aria-label="Main navigation">
               <ul className="max-w-3xl">
                 {links.map(([label, href]) => (
-                  <li key={href} className="border-b border-white/25">
-                    <Link href={href} onClick={() => menu.current?.close()} className="flex items-baseline justify-between gap-3 py-3 font-serif text-4xl hover:text-[#e8ca8f] sm:text-6xl">
+                  <li key={href} data-menu-item className="border-b border-white/25">
+                    <Link href={href} onNavigate={closeMenu} className="flex items-baseline justify-between gap-3 py-3 text-4xl tracking-tight hover:text-[#dfbd91] sm:text-6xl">
                       {label}<span aria-hidden="true" className="font-sans text-xl">↗</span>
                     </Link>
                   </li>

@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useRef, useState, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { instagram, youtube } from "./studio-content";
-import { AppearanceSettings } from "../theme";
 
 gsap.registerPlugin(useGSAP);
 
@@ -85,7 +83,6 @@ export default function StudioMenu() {
   const menuToggle = useRef<HTMLButtonElement>(null);
   const dialogMenuToggle = useRef<HTMLButtonElement>(null);
   const animation = useRef<gsap.core.Timeline | null>(null);
-  const [menuTab, setMenuTab] = useState<"navigation" | "appearance">("navigation");
 
   useGSAP(() => {
     const dialog = menu.current;
@@ -173,9 +170,9 @@ export default function StudioMenu() {
           event.preventDefault();
           closeMenu();
         }}
-        className="studio-page fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 p-0 backdrop:bg-transparent"
+        className="studio-page fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 p-0 backdrop:bg-transparent"
       >
-        <div className="studio-editorial-shell flex h-full flex-col">
+        <div className="studio-editorial-shell flex min-h-dvh flex-col">
           <div className="flex h-20 shrink-0 items-center justify-between gap-4 border-b border-[var(--line)]">
             <h2 id="studio-menu-title" className="min-w-0 flex-1 truncate text-sm font-normal uppercase tracking-[0.18em] sm:flex-none sm:text-base">
               KEAGILE DESIGN STUDIO
@@ -187,63 +184,22 @@ export default function StudioMenu() {
               dialog
             />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <div role="tablist" aria-label="Menu sections" className="flex gap-6 border-b border-[var(--line)] py-4">
-              <button
-                type="button"
-                role="tab"
-                id="studio-navigation-tab"
-                aria-selected={menuTab === "navigation"}
-                tabIndex={menuTab === "navigation" ? 0 : -1}
-                aria-controls="studio-navigation-panel"
-                onClick={() => setMenuTab("navigation")}
-                className="cursor-pointer text-sm underline decoration-transparent underline-offset-8 aria-selected:decoration-current"
-              >
-                Explore
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="studio-appearance-tab"
-                aria-selected={menuTab === "appearance"}
-                tabIndex={menuTab === "appearance" ? 0 : -1}
-                aria-controls="studio-navigation-panel"
-                onClick={() => setMenuTab("appearance")}
-                className="cursor-pointer text-sm underline decoration-transparent underline-offset-8 aria-selected:decoration-current"
-              >
-                Appearance
-              </button>
-            </div>
-            <div id="studio-navigation-panel" role="tabpanel" aria-labelledby={`studio-${menuTab}-tab`} className="grid min-h-full items-center gap-10 py-8 md:grid-cols-[2fr_1fr]">
-              {menuTab === "navigation" ? (
-                <>
-                  <nav aria-label="Main navigation">
-                    <ul className="max-w-3xl">
-                      {links.map(([label, href]) => (
-                        <li key={href} data-menu-item className="border-b border-[var(--line)]">
-                          <Link
-                            href={href}
-                            onNavigate={closeMenu}
-                            className="flex min-h-16 items-baseline justify-between gap-3 py-3 text-4xl tracking-tight hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-6xl"
-                          >
-                            {label}<span aria-hidden="true" className="font-sans text-xl">↗</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                  <div className="text-sm leading-relaxed md:justify-self-end">
-                    <p>Gauteng, South Africa</p>
-                    <div className="mt-4 flex gap-5">
-                      <a className="underline underline-offset-4" href={instagram}>Instagram</a>
-                      <a className="underline underline-offset-4" href={youtube}>YouTube</a>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <AppearanceSettings />
-              )}
-            </div>
+          <div className="flex flex-1 items-center py-8">
+            <nav aria-label="Main navigation" className="w-full">
+              <ul className="mx-auto w-full max-w-3xl">
+                {links.map(([label, href]) => (
+                  <li key={href} data-menu-item className="border-b border-[var(--line)]">
+                    <Link
+                      href={href}
+                      onNavigate={closeMenu}
+                      className="flex min-h-14 items-baseline justify-between gap-3 py-2 text-[clamp(1.75rem,5vw,3.75rem)] tracking-tight hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                    >
+                      {label}<span aria-hidden="true" className="font-sans text-xl">↗</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </dialog>

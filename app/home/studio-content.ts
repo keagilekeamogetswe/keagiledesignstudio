@@ -7,6 +7,14 @@ export const renoRace = "https://www.linkedin.com/posts/kulani-keagile-076a85147
 export const work = [
   {
     slug: "interiors",
+    cover: "/img/meterial/aesthetic/aesthetic-4.jpg",
+    alt: "Neutral upholstery and textured art in a sunlit sitting room",
+    images: [
+      ["/img/meterial/contrast/contrast-1.jpg", "Dark timber, sheer curtains and a soft pool of light"],
+      ["/img/meterial/contrast/contrast-3.jpg", "Close view of a patterned rug and coffee table"],
+      ["/img/meterial/contrast/contrast-4.jpg", "Flowers and ceramics on a round timber table"],
+    ],
+    note: "A curtain filters the light. The darker grain of a cabinet gives the eye somewhere to rest. In a room made of quiet colours, texture does most of the talking.",
     category: "Interiors & styling",
     title: "Spaces for everyday life",
     summary: "Room transformations, spatial planning and material-led styling.",
@@ -17,6 +25,15 @@ export const work = [
   },
   {
     slug: "kganya-weave",
+    cover: "/img/meterial/lighting/lighting-2.jpg",
+    alt: "Close view of the illuminated woven pendant",
+    video: "/studio/weave.mp4",
+    images: [
+      ["/img/meterial/lighting/lighting-3.jpg", "A woven light hanging over a dining table"],
+      ["/img/meterial/lighting/lighting-4.jpg", "Detail of the curved woven shade"],
+      ["/img/meterial/lighting/lighting-1.jpg", "The pendant in a warm dining room"],
+    ],
+    note: "A line of fibre dips, turns and rises again. From one end of the table it looks almost like a knot. From the side it opens into a wave.",
     category: "Lighting & objects",
     title: "Kganya Weave",
     summary: "A sculptural linear light inspired by the rhythm of Setswana matlhoa.",
@@ -27,6 +44,15 @@ export const work = [
   },
   {
     slug: "television",
+    cover: "/img/meterial/aesthetic/aesthetic-3.jpg",
+    alt: "A living room with a deep burgundy feature wall",
+    video: "/studio/room.mp4",
+    images: [
+      ["/studio/set.jpg", "Kulani on the set of Reno Race"],
+      ["/studio/on-air.jpg", "Cameras and lights on set"],
+      ["/studio/table.jpg", "Styling details in the completed living room"],
+    ],
+    note: "A deep red wall sets the tone. A curved mirror brings light back into the room, and a single vase repeats the colour across the space.",
     category: "Television & transformations",
     title: "Homes with a story",
     summary: "Fast-turnaround renovations and styling for homes on screen.",

@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Keagile Design Studio
 
-## Getting Started
+## Present the site
 
-First, run the development server:
+Run `npm.cmd run showcase` in the project folder on Windows and open [the local presentation](http://127.0.0.1:3510). Keep that terminal running. If the site is already open there, you can use the running copy.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Chrome or Edge in full screen (F11). Start at the top of the homepage. The right and left arrow keys step through the story. The mouse wheel, trackpad and scrollbar let you move at your own pace.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Pause on the pencil sketch. Scroll slowly to reveal the materials and then the furnished room.
+- In the four studies, use the round buttons for additional photographs. Selecting a study moves the scroll position to that scene.
+- In Selected work, open Kganya Weave or Homes with a story. The silent films loop in view. Click or tap a film to pause or resume it, or to start it with reduced motion enabled. Use browser Back to return to the portfolio.
+- Finish with Step into your dream space. The brief stays in the browser. The visitor reviews and copies it, then sends it through Instagram.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site serves its fonts, photographs and clips locally. Social and press links need internet access. On shorter screens and with reduced motion enabled the project list stacks vertically and the study buttons remain available.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
 
-## Learn More
+Use Node.js 22 or 24. On a fresh checkout run `npm ci --legacy-peer-deps` to install the locked dependencies. Start the development server with `npm run dev` and open [localhost](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run lint` to check the code. After editing, stop the showcase server and run `npm run build` before starting it again.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Studio links, project descriptions and service information live in `app/home/studio-content.ts`.
+- Add numbered JPGs to `public/img/meterial/{category}/{category}-{number}.jpg`. Keep the existing spelling of the directory name.
+- The production routes include `/work`, individual `/work/[slug]` stories, `/studio`, `/studio#press`, `/services` and `/enquire`.
+- Before any public deployment, move any private source material out of `public/unprocessed`. Everything under `public` can be served directly by Next.js.

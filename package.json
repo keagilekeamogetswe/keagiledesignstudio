@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "showcase": "next start --hostname 127.0.0.1 --port 3510",
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "gsap": "^3.15.1",
     "lucide-react": "^1.91.0",

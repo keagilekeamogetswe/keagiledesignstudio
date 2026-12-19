@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "../link";
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { useGSAP } from "@gsap/react";

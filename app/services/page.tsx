@@ -1,5 +1,5 @@
 ﻿import Image from "next/image";
-import Link from "next/link";
+import Link from "../link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { process as stages, services } from "../home/studio-content";
 

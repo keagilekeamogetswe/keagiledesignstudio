@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+﻿import Link from "../link";
 import { ArrowUp } from "lucide-react";
 import Brand from "./brand";
 import { instagram, youtube } from "./studio-content";

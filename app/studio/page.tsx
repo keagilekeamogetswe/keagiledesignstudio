@@ -1,5 +1,5 @@
 ﻿import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "../link";
 import Image from "next/image";
 import { finalistFeature, renoRace, youtube } from "../home/studio-content";
 

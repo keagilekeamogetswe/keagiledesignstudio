@@ -1,5 +1,5 @@
 ﻿import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "../link";
 import { work } from "../home/studio-content";
 import { WorkCard } from "../home/work-card";
 

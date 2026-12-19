@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import Link from "../link";
 import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
 import gsap from "gsap";

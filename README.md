@@ -19,6 +19,12 @@ Use Node.js 22 or 24. On a fresh checkout run `npm ci --legacy-peer-deps` to ins
 
 Run `npm run lint` to check the code. After editing, stop the showcase server and run `npm run build` before starting it again.
 
+## Static export
+
+Run `npm run build` to generate the static site in `out/`. Publish the contents of that folder to a static web host; a Node.js server is not required. Routes are exported as directories with `index.html` files.
+
+This export uses unoptimized local images. Features that require a Next.js server at request time are not available in static hosting.
+
 - Studio links, project descriptions and service information live in `app/home/studio-content.ts`.
 - Add numbered JPGs to `public/img/meterial/{category}/{category}-{number}.jpg`. Keep the existing spelling of the directory name.
 - The production routes include `/work`, individual `/work/[slug]` stories, `/studio`, `/studio#press`, `/services` and `/enquire`.

@@ -1,6 +1,6 @@
 ﻿import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "../../link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { work } from "../../home/studio-content";
 import ProjectFilm from "../project-film";

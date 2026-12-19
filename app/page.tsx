@@ -1,9 +1,8 @@
 ﻿import Image from "next/image";
-import Link from "next/link";
+import Link from "./link";
 import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
-import { cacheLife } from "next/cache";
 import DreamSpace from "./home/dream-space";
 import Mindful from "./home/mindful";
 import StoryMotion from "./home/story-motion";
@@ -12,8 +11,6 @@ import { work } from "./home/studio-content";
 import { Weave } from "./home/brand";
 
 async function getGalleryFiles() {
-  "use cache";
-  cacheLife("minutes");
   const root = path.join(process.cwd(), "public", "img", "meterial");
   const files = await readdir(root, { recursive: true });
   return files.map((file) => file.split(path.sep).join("/"));

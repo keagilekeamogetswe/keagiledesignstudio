@@ -52,13 +52,11 @@ function Drawing() {
         <div className="drawing-image">
           <Image src="/interior-sketch-pencil.webp" alt="A pencil drawing of a living room with a window seat" width={2172} height={724} sizes="100vw" />
           <Image data-ink src="/interior-sketch-charcoal.webp" alt="The same drawing filled with warm colours and woven textures" width={2172} height={724} sizes="100vw" loading="eager" />
-          <Image data-room src="/studio-morning.webp" alt="Morning light across a furnished room with a linen sofa and timber table" width={1672} height={941} sizes="100vw" loading="eager" />
           <div className="pencil-edge" />
         </div>
         <div className="drawing-legend label">
           <span>01 / Pencil</span>
           <span>02 / Material</span>
-          <span>03 / Room</span>
         </div>
       </div>
     </section>

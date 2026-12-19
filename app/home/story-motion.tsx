@@ -17,7 +17,7 @@ function chapterPositions(main: HTMLElement) {
   const stops = [0, top(drawing)];
   if (getComputedStyle(panel(".drawing-stage")).position === "sticky") {
     const travel = drawing.offsetHeight - innerHeight;
-    stops.push(top(drawing) + travel / 2, top(drawing) + travel);
+    stops.push(top(drawing) + travel);
   }
   stops.push(top(panel(".approach")));
   if (gallery) {
@@ -95,8 +95,6 @@ export default function StoryMotion() {
       })
         .to(select("[data-ink]"), { clipPath: "inset(0% 0% 0% 0%)" }, 0.04)
         .to(select(".pencil-edge"), { left: "100%" }, 0.04)
-        .to(select("[data-room]"), { clipPath: "inset(0% 0% 0% 0%)" }, 0.54)
-        .to(select(".pencil-edge"), { left: "0%" }, 0.54)
         .set(select(".pencil-edge"), { opacity: 0 }, 1);
 
       const track = main.querySelector<HTMLElement>(".work-track")!;

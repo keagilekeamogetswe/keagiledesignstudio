@@ -30,9 +30,8 @@
 .drawing .kicker { margin: 0; }
 .drawing-image { position: relative; margin: clamp(2rem,4vw,4rem) 0 1.5rem; overflow: hidden; }
 .drawing-image img { display: block; width: 100%; height: clamp(16rem,31vw,52svh); object-fit: cover; }
-.drawing-image [data-ink], .drawing-image [data-room] { position: absolute; inset: 0; }
+.drawing-image [data-ink] { position: absolute; inset: 0; }
 .drawing-image [data-ink] { clip-path: inset(0% 100% 0% 0%); }
-.drawing-image [data-room] { clip-path: inset(0% 0% 0% 100%); object-position: 68% 66%; }
 .pencil-edge { position: absolute; inset-block: 0; left: 0; width: 1px; background: #ffdeaa; box-shadow: 0 0 15px 2px #f4ca8d9a; }
 .drawing-legend { color: #d6c6b3; }
 .approach { position: relative; z-index: 2; background: var(--background); }
@@ -90,7 +89,7 @@
 .dream-panel { grid-column: 6 / 13; grid-row: 1; margin-top: 10svh; z-index: 1; background: var(--background); padding: 5vw; }
 .dream-panel .display { font-size: 6.25vw; }
 @media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
-  .drawing { min-height: 250svh; }
+  .drawing { min-height: 200svh; }
   .drawing-stage, .study-stage, .work-window { position: sticky; top: 0; }
   .study-rail { height: 355svh; }
   .work-scroll { height: 300svh; margin-bottom: -75svh; }
@@ -173,6 +172,5 @@
 }
 @media (prefers-reduced-motion: reduce), (max-height: 619px) {
   .pencil-edge { display: none; }
-  .drawing-image [data-ink] { clip-path: inset(0 0 0 33.33%); }
-  .drawing-image [data-room] { clip-path: inset(0 0 0 66.67%); }
+  .drawing-image [data-ink] { clip-path: inset(0 0 0 50%); }
 }
